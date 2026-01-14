@@ -1,0 +1,644 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #e8f4f8;
+}
+
+.container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(180deg, #e8f4f8 0%, #d0e8f0 100%);
+    transform: translateY(100%);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow-y: auto;
+}
+
+.page.active {
+    transform: translateY(0);
+}
+
+.page.prev {
+    transform: translateY(-100%);
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-top: 20px;
+}
+
+.page-header h2 {
+    font-size: 24px;
+    color: #2c5f7c;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.page-header p {
+    font-size: 14px;
+    color: #5a8fa8;
+}
+
+.content-box {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 360px;
+    box-shadow: 0 4px 20px rgba(44, 95, 124, 0.1);
+    flex: 1;
+    overflow-y: auto;
+}
+
+.carousel-container {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 4px 20px rgba(44, 95, 124, 0.1);
+    margin-bottom: 20px;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 280px;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.carousel-item.active {
+    opacity: 1;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-content {
+    text-align: center;
+    color: #ffffff;
+    padding: 20px;
+}
+
+.carousel-content h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.carousel-content p {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    padding: 16px;
+    gap: 8px;
+    background: #ffffff;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #c5dce6;
+    transition: all 0.3s ease;
+}
+
+.dot.active {
+    width: 24px;
+    border-radius: 4px;
+    background: #4a9ebb;
+}
+
+.page-title {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    font-size: 32px;
+    color: #2c5f7c;
+    margin-bottom: 8px;
+    font-weight: 700;
+}
+
+.page-title p {
+    font-size: 16px;
+    color: #5a8fa8;
+}
+
+.swipe-hint {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    color: #5a8fa8;
+    font-size: 14px;
+    animation: bounce 2s infinite;
+}
+
+.swipe-arrow {
+    width: 20px;
+    height: 20px;
+    border-left: 2px solid #5a8fa8;
+    border-bottom: 2px solid #5a8fa8;
+    transform: rotate(-45deg);
+    margin-bottom: 8px;
+}
+
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    60% {
+        transform: translateY(-5px);
+    }
+}
+
+.lifestyle-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.lifestyle-item {
+    background: linear-gradient(135deg, #f5f9fb 0%, #e8f4f8 100%);
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.lifestyle-item:active {
+    transform: scale(0.95);
+}
+
+.lifestyle-icon {
+    width: 48px;
+    height: 48px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.lifestyle-item h3 {
+    font-size: 16px;
+    color: #2c5f7c;
+    margin-bottom: 6px;
+}
+
+.lifestyle-item p {
+    font-size: 12px;
+    color: #5a8fa8;
+    line-height: 1.4;
+}
+
+.icon-food {
+    background: linear-gradient(135deg, #ff9a56 0%, #ff6b6b 100%);
+}
+
+.icon-food::before {
+    content: "🍔";
+    font-size: 24px;
+}
+
+.icon-sofa {
+    background: linear-gradient(135deg, #a8e6cf 0%, #88d8b0 100%);
+}
+
+.icon-sofa::before {
+    content: "🛋️";
+    font-size: 24px;
+}
+
+.icon-moon {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.icon-moon::before {
+    content: "🌙";
+    font-size: 24px;
+}
+
+.icon-drink {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.icon-drink::before {
+    content: "🥤";
+    font-size: 24px;
+}
+
+.category-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.category-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    background: linear-gradient(135deg, #f5f9fb 0%, #e8f4f8 100%);
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.category-btn:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%);
+}
+
+.btn-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+}
+
+.category-btn span {
+    flex: 1;
+    text-align: left;
+    font-size: 16px;
+    color: #2c5f7c;
+    font-weight: 500;
+}
+
+.btn-arrow {
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid #5a8fa8;
+    border-right: 2px solid #5a8fa8;
+    transform: rotate(45deg);
+}
+
+.icon-running {
+    background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.icon-running::before {
+    content: "🏃";
+    font-size: 22px;
+}
+
+.icon-massage {
+    background: linear-gradient(135deg, #ee9ca7 0%, #ffdde1 100%);
+}
+
+.icon-massage::before {
+    content: "💆";
+    font-size: 22px;
+}
+
+.icon-yoga {
+    background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+}
+
+.icon-yoga::before {
+    content: "🧘";
+    font-size: 22px;
+}
+
+.icon-herb {
+    background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+}
+
+.icon-herb::before {
+    content: "🌿";
+    font-size: 22px;
+}
+
+.tips-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.tip-number {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #4a9ebb 0%, #2c5f7c 100%);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.tip-content h4 {
+    font-size: 16px;
+    color: #2c5f7c;
+    margin-bottom: 4px;
+}
+
+.tip-content p {
+    font-size: 13px;
+    color: #5a8fa8;
+    line-height: 1.5;
+}
+
+.detail-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.detail-image {
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.image-placeholder {
+    width: 100%;
+    height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.detail-icon {
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-running-large::before {
+    content: "🏃";
+    font-size: 40px;
+}
+
+.icon-massage-large::before {
+    content: "💆";
+    font-size: 40px;
+}
+
+.icon-yoga-large::before {
+    content: "🧘";
+    font-size: 40px;
+}
+
+.icon-herb-large::before {
+    content: "🌿";
+    font-size: 40px;
+}
+
+.detail-content h3 {
+    font-size: 18px;
+    color: #2c5f7c;
+    margin-bottom: 12px;
+    font-weight: 600;
+}
+
+.detail-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.detail-list li {
+    position: relative;
+    padding-left: 20px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    color: #5a8fa8;
+    line-height: 1.5;
+}
+
+.detail-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    background: #4a9ebb;
+    border-radius: 50%;
+}
+
+.exercise-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    padding: 6px 14px;
+    background: linear-gradient(135deg, #e8f4f8 0%, #d0e8f0 100%);
+    border-radius: 20px;
+    font-size: 13px;
+    color: #2c5f7c;
+}
+
+.exercise-tip {
+    background: linear-gradient(135deg, #f5f9fb 0%, #e8f4f8 100%);
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.exercise-tip p {
+    font-size: 13px;
+    color: #5a8fa8;
+    text-align: center;
+}
+
+.back-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 12px 40px;
+    background: linear-gradient(135deg, #4a9ebb 0%, #2c5f7c 100%);
+    border: none;
+    border-radius: 25px;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(44, 95, 124, 0.3);
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.back-btn:active {
+    transform: translateX(-50%) scale(0.95);
+}
+
+.page-indicator {
+    position: fixed;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 100;
+}
+
+.indicator {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(44, 95, 124, 0.3);
+    transition: all 0.3s ease;
+}
+
+.indicator.active {
+    height: 20px;
+    border-radius: 3px;
+    background: #4a9ebb;
+}
+
+.icon-weight {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-weight::before {
+    content: "⚖️";
+    font-size: 30px;
+}
+
+.icon-heart {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-heart::before {
+    content: "❤️";
+    font-size: 30px;
+}
+
+.icon-target {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 16px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.icon-target::before {
+    content: "🎯";
+    font-size: 30px;
+}
+
+.page-5 .back-btn,
+.page-6 .back-btn,
+.page-7 .back-btn,
+.page-8 .back-btn {
+    display: block;
+}
+
+.page-1 .back-btn,
+.page-2 .back-btn,
+.page-3 .back-btn,
+.page-4 .back-btn {
+    display: none;
+}
+
+@media screen and (max-width: 375px) {
+    .page-header h2 {
+        font-size: 22px;
+    }
+    
+    .carousel {
+        height: 240px;
+    }
+    
+    .carousel-content h2 {
+        font-size: 20px;
+    }
+    
+    .page-title h1 {
+        font-size: 28px;
+    }
+}
+
+@media screen and (min-width: 768px) {
+    .content-box {
+        max-width: 500px;
+    }
+    
+    .carousel-container {
+        max-width: 500px;
+    }
+    
+    .carousel {
+        height: 350px;
+    }
+}
